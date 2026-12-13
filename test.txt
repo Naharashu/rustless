@@ -1,6 +1,0 @@
-bin
-LICENSE
-Makefile
-README.md
-src
-test.txt

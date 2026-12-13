@@ -56,17 +56,21 @@ int main(int argc, char* argv[]) {
 
     int exit_c = 0;
     for(auto& x : dirs) {
-        if(std::filesystem::exists(x)&&!check_if_exist) {
-            std::cerr << "Directory '" << x << "' already exists\n";
+        std::filesystem::path p = std::filesystem::path(x).lexically_normal();
+        if (p.filename().empty() && p.has_parent_path()) {
+            p = p.parent_path();
+        }
+        if(std::filesystem::exists(p)&&!check_if_exist) {
+            std::cerr << "Directory '" << p << "' already exists\n";
             exit_c = 1;
             continue;
         }
         try {
             bool created = check_if_exist
-                ? std::filesystem::create_directories(x)
-                : std::filesystem::create_directory(x);
+                ? std::filesystem::create_directories(p)
+                : std::filesystem::create_directory(p);
             if(created && has_mode) {
-                if(chmod(x.c_str(), mode) == -1) {
+                if(chmod(p.c_str(), mode) == -1) {
                     perror("chmod");
                     return 1;
                 }

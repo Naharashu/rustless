@@ -5,6 +5,10 @@
 
 ---
 
+### How to build
+
+Just run 'make'. The output will be in ./bin/
+
 ### Supported utilities:
 
 Partial support - most used use cases works
